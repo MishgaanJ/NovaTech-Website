@@ -1,0 +1,123 @@
+.services__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.service-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 2rem;
+  overflow: hidden;
+  background: var(--white);
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-lg);
+  transition:
+    transform 0.35s var(--ease),
+    box-shadow 0.35s var(--ease),
+    border-color 0.35s var(--ease);
+}
+
+/* Accent bar that grows on hover */
+.service-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--gradient-brand);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s var(--ease);
+}
+
+.service-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--blue-100);
+  box-shadow: var(--shadow-lg);
+}
+
+.service-card:hover::before {
+  transform: scaleX(1);
+}
+
+.service-card__number {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.75rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--slate-200);
+  transition: color 0.3s;
+}
+
+.service-card:hover .service-card__number {
+  color: var(--blue-100);
+}
+
+.service-card__icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 1.5rem;
+  color: var(--blue-600);
+  background: var(--blue-50);
+  border-radius: 16px;
+  transition:
+    background 0.35s var(--ease),
+    color 0.35s var(--ease),
+    transform 0.35s var(--ease);
+}
+
+.service-card:hover .service-card__icon {
+  color: var(--white);
+  background: var(--gradient-brand);
+  transform: rotate(-6deg) scale(1.05);
+}
+
+.service-card__title {
+  font-size: var(--fs-h3);
+  color: var(--navy-900);
+}
+
+.service-card__text {
+  flex: 1;
+  margin-top: 0.75rem;
+  color: var(--slate-600);
+}
+
+.service-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 1.5rem;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--blue-600);
+}
+
+.service-card__link svg {
+  transition: transform 0.25s var(--ease);
+}
+
+.service-card__link:hover svg {
+  transform: translateX(4px);
+}
+
+@media (max-width: 1023px) {
+  .services__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 639px) {
+  .services__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .service-card {
+    padding: 1.75rem;
+  }
+}
